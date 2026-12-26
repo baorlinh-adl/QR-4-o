@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173c2d">
+<title>Nhà khách quân nhân | Cổng thông tin QR</title>
+<style>
+:root{--g:#173c2d;--g2:#24543e;--gold:#d5b56a;--cream:#f6f4ec;--ink:#203027;--muted:#65736a;--line:#e4e6dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.7 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.topline{height:5px;background:linear-gradient(90deg,var(--gold),#f1dfad,var(--gold))}
+header{background:var(--g);color:#fff;box-shadow:0 5px 22px #10271c33}
+.nav{max-width:1100px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:13px}
+.crest{width:43px;height:43px;border:1px solid #d9bd7d;border-radius:50%;display:grid;place-items:center;color:#e5ca8c;font-size:21px;flex:none}
+.brand{font-weight:850;letter-spacing:.045em;font-size:14px}.brand small{display:block;font-size:10px;letter-spacing:.15em;color:#d9c99f;font-weight:600}
+.hero{background:linear-gradient(110deg,#102d22f5,#173c2de8);color:white;text-align:center;padding:66px 20px 58px}
+.eyebrow{color:#e3c982;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:850}
+h1{font:600 clamp(34px,5vw,52px)/1.15 Georgia,serif;margin:14px auto;max-width:760px}
+.hero p{max-width:650px;margin:0 auto;color:#e2e9e2;font-size:15px}
+main{max-width:1100px;margin:auto;padding:48px 22px 75px}
+.home-title{text-align:center;margin-bottom:28px}.home-title .eyebrow{color:#8b713b}.home-title h2{font:600 clamp(27px,3vw,36px)/1.2 Georgia,serif;color:var(--g);margin:7px 0}.home-title p{color:var(--muted);margin:0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;max-width:850px;margin:auto}
+.tile{position:relative;min-height:205px;padding:27px;background:#fff;border:1px solid var(--line);border-radius:15px;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 8px 24px #1a35220a;transition:transform .2s,box-shadow .2s,border-color .2s;color:var(--ink)}
+.tile:hover{transform:translateY(-4px);box-shadow:0 15px 32px #1a35221b;border-color:#c6b078}.tile:focus-visible{outline:3px solid #b99a55;outline-offset:3px}
+.tile-icon{width:52px;height:52px;border-radius:13px;background:#edf1e9;color:var(--g);display:grid;place-items:center;font-size:25px;margin-bottom:17px}
+.tile h3{font:600 23px/1.2 Georgia,serif;color:var(--g);margin:0 0 8px}.tile p{font-size:13px;color:var(--muted);margin:0;max-width:340px}.tile .go{margin-top:auto;padding-top:18px;font-size:12px;font-weight:850;color:#8a6b2d;letter-spacing:.05em}
+.footer-note{text-align:center;color:#7b857d;font-size:12px;margin:27px auto 0}
+.page{display:none;max-width:900px;margin:auto}.page.active{display:block}
+.back{border:1px solid #cfd7cc;background:#fff;color:var(--g);border-radius:8px;padding:10px 15px;font-weight:750;cursor:pointer;margin-bottom:22px}.back:hover{background:#edf1e9}
+.page-head{background:var(--g);color:white;border-radius:13px;padding:25px 27px;margin-bottom:17px}.page-head .eyebrow{color:#e3c982}.page-head h2{font:600 clamp(26px,4vw,36px)/1.2 Georgia,serif;margin:7px 0}.page-head p{margin:0;color:#e0e8df;font-size:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:25px;margin:14px 0}.panel h3{font:600 23px/1.25 Georgia,serif;color:var(--g);margin:0 0 13px}.panel h4{color:var(--g);margin:19px 0 7px;font-size:15px}.panel p,.panel li{font-size:14px;color:#4d5b52}.panel ul,.panel ol{padding-left:22px}.panel li{margin:5px 0}
+.quote{border-left:3px solid var(--gold);padding:12px 17px;background:#faf8f1;color:#455349;font-family:Georgia,serif;font-style:italic}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}.fact{background:#f3f4ee;border-radius:9px;padding:14px}.fact b{display:block;color:var(--g);font-size:18px}.fact span{font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--g);background:#f3f4ee}
+.hotline{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--g);color:white;padding:17px 20px;border-radius:10px;margin-top:16px}.hotline span{font-size:12px;color:#d9e2d8}.hotline b{font-size:21px;color:#f0d38e}
+.notice{border-radius:9px;padding:15px 17px;background:#f8f2e3;border:1px solid #eadbb7;color:#69552e;font-size:13px;margin:15px 0}
+details{border:1px solid var(--line);border-radius:9px;margin:10px 0;overflow:hidden}summary{padding:14px 16px;cursor:pointer;font-weight:750;color:var(--g);font-size:14px;background:#fbfcf9}details .inside{padding:0 17px 14px}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.subcard{background:#f8f9f5;border:1px solid var(--line);border-radius:10px;padding:17px}.subcard h4{margin:0 0 7px}
+footer{background:#10291f;color:#d9e1d8;padding:27px 22px;text-align:center}footer b{color:#e5cc8f}footer small{display:block;color:#aebdb1;margin-top:4px}
+@media(max-width:600px){.hero{padding:48px 18px}.cards{grid-template-columns:1fr;gap:13px}.tile{min-height:175px;padding:22px}.facts{grid-template-columns:1fr}.panel{padding:19px}.two-col{grid-template-columns:1fr}table{font-size:12px}th,td{padding:8px 6px}.hotline{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="nav"><div class="crest">★</div><div class="brand">NHÀ KHÁCH QUÂN NHÂN<small>SÁNG KIẾN MÃ QR · TRUNG ĐOÀN 3</small></div></div></header>
+<section class="hero" id="hero"><div class="eyebrow">Kỷ cương · Trách nhiệm · Nghĩa tình</div><h1>CỔNG THÔNG TIN<br>NHÀ KHÁCH QUÂN NHÂN</h1><p>Kính chào quý thân nhân và khách đến thăm. Vui lòng chọn một trong bốn nội dung bên dưới để xem thông tin hướng dẫn.</p></section>
+<main>
+<section id="home" class="home">
+<div class="home-title"><div class="eyebrow">Tra cứu thông tin</div><h2>Danh mục chính</h2><p>Chọn thẻ nội dung để xem chi tiết</p></div>
+<div class="cards">
+<button class="tile" onclick="showPage('tradition')"><span class="tile-icon">✦</span><h3>Truyền thống đơn vị</h3><p>Tìm hiểu lịch sử, ngày thành lập, khẩu hiệu truyền thống và thành tích của các đơn vị.</p><span class="go">XEM NỘI DUNG&nbsp; →</span></button>
+<button class="tile" onclick="showPage('mail')"><span class="tile-icon">✉</span><h3>Hòm thư</h3><p>Tra cứu mã hòm thư, địa chỉ gửi bưu phẩm và thông tin đường dây nóng.</p><span class="go">XEM NỘI DUNG&nbsp; →</span></button>
+<button class="tile" onclick="showPage('citizen')"><span class="tile-icon">⚖</span><h3>Nội quy tiếp công dân</h3><p>Xem nội quy, trách nhiệm, quyền của công dân và thời gian tiếp công dân.</p><span class="go">XEM NỘI DUNG&nbsp; →</span></button>
+<button class="tile" onclick="showPage('visit')"><span class="tile-icon">♧</span><h3>Quy định thăm quân nhân</h3><p>Hướng dẫn thời gian, thủ tục, trang phục và hàng hóa được phép mang vào đơn vị.</p><span class="go">XEM NỘI DUNG&nbsp; →</span></button>
+</div><div class="footer-note">Thông tin được cung cấp nhằm hỗ trợ quý khách tra cứu và phối hợp thực hiện đúng quy định của đơn vị.</div>
+</section>
+
+<section class="page" id="tradition"><button class="back" onclick="showHome()">← Quay lại trang chủ</button><div class="page-head"><div class="eyebrow">Danh mục 01</div><h2>Truyền thống đơn vị</h2><p>Lịch sử hình thành, truyền thống và thành tích tiêu biểu.</p></div>
+<div class="panel"><h3>1. Truyền thống Sư đoàn 330</h3><div class="facts"><div class="fact"><b>21/9/1976</b><span>Ngày thành lập</span></div><div class="fact"><b>20/12/1979</b><span>Ngày được phong tặng danh hiệu Anh hùng LLVT nhân dân</span></div><div class="fact"><b>50 năm</b><span>Kỷ niệm ngày truyền thống năm 2026</span></div></div>
+<p>Thành lập tại Cổ Loa, Tân Ngãi, thị xã Vĩnh Long, tỉnh Vĩnh Long (nay là phường Tân Ngãi, tỉnh Vĩnh Long).</p><div class="quote">“Đoàn kết hiệp đồng, khắc phục khó khăn, tiến công nhanh, đột phá mạnh, ra quân là chiến thắng, đánh là dứt điểm”.</div>
+<h4>Thành tích tiêu biểu</h4><ul><li>Toàn Sư đoàn có 24 tập thể và 39 cán bộ, chiến sĩ qua các thời kỳ được phong tặng danh hiệu Anh hùng LLVT nhân dân.</li><li>Trung đoàn 1 được phong tặng 03 lần; Trung đoàn 20 được phong tặng 03 lần; Trung đoàn 3 được phong tặng 02 lần.</li><li>Được tặng nhiều huân chương, huy chương các loại, gồm Huân chương Độc lập hạng Nhất, Huân chương Ăngco, Huân chương Bảo vệ Tổ quốc hạng Nhất, Huân chương Quân công các hạng.</li><li>Năm 2026, nhân dịp kỷ niệm 50 năm ngày truyền thống, Sư đoàn 330 vinh dự được trao tặng Huân chương Bảo vệ Tổ quốc hạng Nhất.</li></ul></div>
+<div class="panel"><h3>2. Truyền thống Trung đoàn 3</h3><div class="facts"><div class="fact"><b>20/4/1968</b><span>Ngày thành lập</span></div><div class="fact"><b>02 lần</b><span>Danh hiệu Anh hùng LLVT nhân dân</span></div><div class="fact"><b>742</b><span>Huân chương và huy chương các loại</span></div></div>
+<p>Thành lập tại ấp Cây Gòn, xã Thuận Thới, huyện Trà Ôn, tỉnh Vĩnh Long (nay là xã Vĩnh Xuân, tỉnh Vĩnh Long).</p><div class="quote">“Đoàn kết hiệp đồng, khắc phục khó khăn, bám trụ kiên cường, tiến công nhanh, đột phá mạnh”.</div>
+<p>Trung đoàn được phong tặng danh hiệu “Anh hùng Lực lượng vũ trang nhân dân” hai lần (20/10/1976 và 29/8/1985). Đã có 09 cán bộ, chiến sĩ từng chiến đấu, công tác tại Trung đoàn được phong tặng danh hiệu cao quý này.</p><p>Nhiều năm liền được Bộ Quốc phòng tặng cờ “Đơn vị dẫn đầu trong phong trào thi đua Quyết thắng”, “Đơn vị huấn luyện giỏi”; nhiều tập thể và cá nhân được khen thưởng.</p></div>
+<div class="panel"><h3>3. Truyền thống Tiểu đoàn 312</h3><div class="facts"><div class="fact"><b>10/02/1968</b><span>Ngày thành lập</span></div><div class="fact"><b>16/12/2014</b><span>Ngày được phong tặng danh hiệu Anh hùng LLVT nhân dân</span></div></div><p>Thành lập tại xã Ngãi Tứ, huyện Tam Bình, tỉnh Vĩnh Long (nay là xã Ngãi Tứ, tỉnh Vĩnh Long).</p><div class="quote">“Bám trụ kiên cường”.</div></div></section>
+
+<section class="page" id="mail"><button class="back" onclick="showHome()">← Quay lại trang chủ</button><div class="page-head"><div class="eyebrow">Danh mục 02</div><h2>Hòm thư</h2><p>Địa chỉ gửi bưu phẩm và thông tin liên hệ.</p></div><div class="panel"><h3>Địa chỉ gửi bưu phẩm</h3><table><thead><tr><th>Đơn vị</th><th>Mã hòm thư</th><th>Địa chỉ</th></tr></thead><tbody><tr><td>Đại đội 5</td><td>7NT4581</td><td>P. Trung Nhứt, TP. Cần Thơ</td></tr><tr><td>Đại đội 6</td><td>7NT4582</td><td>P. Trung Nhứt, TP. Cần Thơ</td></tr><tr><td>Đại đội 7</td><td>7NT4583</td><td>P. Trung Nhứt, TP. Cần Thơ</td></tr><tr><td>Đại đội Cối 82</td><td>7NT4584</td><td>P. Trung Nhứt, TP. Cần Thơ</td></tr><tr><td>Trung đội trực thuộc</td><td>7NT4585</td><td>P. Trung Nhứt, TP. Cần Thơ</td></tr></tbody></table><div class="hotline"><div><b>Đường dây nóng</b><br><span>Số điện thoại quân sự · Trực ban Tiểu đoàn 312</span></div><b>976 873</b></div></div></section>
+
+<section class="page" id="citizen"><button class="back" onclick="showHome()">← Quay lại trang chủ</button><div class="page-head"><div class="eyebrow">Danh mục 03</div><h2>Nội quy tiếp công dân</h2><p>Quy định khi công dân đến khiếu nại, tố cáo, phản ánh, kiến nghị tại Trung đoàn 3.</p></div>
+<div class="panel"><h3>Nội quy và hướng dẫn</h3><p>Địa điểm tiếp công dân của Trung đoàn 3 là nơi công dân trực tiếp đến khiếu nại, tố cáo, phản ánh, kiến nghị hoặc hỏi những vấn đề liên quan đến lĩnh vực Quốc phòng thuộc thẩm quyền quản lý của chỉ huy Trung đoàn 3.</p>
+<details open><summary>1. Điều kiện và trách nhiệm của công dân</summary><div class="inside"><ol><li>Khi đến liên hệ phải có thẻ căn cước công dân hoặc giấy giới thiệu của cơ quan cấp có thẩm quyền.</li><li>Trình bày nội dung, cung cấp tài liệu liên quan đúng sự việc; nói rõ yêu cầu xem xét giải quyết; chịu trách nhiệm về tài liệu và nội dung đã trình bày; ký xác nhận nội dung khiếu nại, tố cáo, phản ánh, kiến nghị.</li><li>Không lợi dụng quyền khiếu nại, tố cáo để gây rối, mất trật tự, xuyên tạc, vu khống, kích động, xúc phạm cơ quan Nhà nước, người thi hành công vụ hoặc cản trở công việc trái pháp luật.</li><li>Tuân thủ nội quy và tôn trọng sự hướng dẫn của cán bộ trực tiếp tiếp công dân.</li><li>Không mang vũ khí, chất nổ, chất cháy, chất độc hại; không tự ý quay phim, chụp ảnh, vào khu vực làm việc khác hoặc đi lại không đúng quy định khi chưa được đồng ý. Giữ gìn an toàn, trật tự, vệ sinh.</li></ol></div></details>
+<details><summary>2. Quyền của công dân</summary><div class="inside"><ul><li>Được hướng dẫn, giải thích, trả lời về những nội dung đã trình bày.</li><li>Được khiếu nại với Thủ trưởng trực tiếp của người tiếp công dân nếu có việc làm sai trái, gây cản trở, phiền hà, sách nhiễu.</li><li>Được yêu cầu giữ bí mật họ tên, địa chỉ người tố cáo.</li></ul></div></details>
+<details><summary>3. Trách nhiệm của cán bộ tiếp công dân</summary><div class="inside"><ul><li>Mặc trang phục đúng quy định; tự giới thiệu cấp bậc, chức vụ.</li><li>Chỉ tiếp công dân tại khu vực tiếp công dân theo quy định; không đưa công dân vào cơ quan, đơn vị hoặc nhà riêng để tiếp.</li><li>Lắng nghe, ghi chép đầy đủ; kịp thời báo cáo, tham mưu, đề xuất chỉ huy hướng giải quyết đúng chức năng, nhiệm vụ, quyền hạn. Nếu không thuộc thẩm quyền thì hướng dẫn đến cơ quan có thẩm quyền.</li></ul></div></details>
+<details><summary>4. Các trường hợp cán bộ có quyền từ chối tiếp</summary><div class="inside"><ol><li>Người trong tình trạng say do dùng chất kích thích, người mắc bệnh làm mất khả năng nhận thức hoặc điều khiển hành vi.</li><li>Người có hành vi đe dọa, xúc phạm cơ quan, tổ chức, đơn vị, người tiếp công dân, người thi hành công vụ hoặc vi phạm nội quy.</li><li>Người tiếp tục khiếu nại, tố cáo kéo dài đối với vụ việc đã được giải quyết đúng chính sách, pháp luật, được kiểm tra, rà soát, thông báo bằng văn bản và đã được tiếp, giải thích, hướng dẫn.</li></ol></div></details>
+<div class="notice"><b>5. Thời gian tiếp công dân: Thứ Sáu hằng tuần</b><br>Buổi sáng: 07:00 – 11:00<br>Buổi chiều: 13:30 – 16:30<br>Các đồng chí được giao nhiệm vụ luân phiên thường trực vào thứ Sáu. Thủ trưởng Trung đoàn trực tiếp tiếp công dân vào thứ Sáu tuần cuối tháng.</div><p>Yêu cầu cán bộ tiếp công dân, mọi công dân, tổ chức, cơ quan, đơn vị đến khiếu nại, tố cáo, phản ánh, kiến nghị nghiêm chỉnh thực hiện các nội quy nêu trên.</p></div></section>
+
+<section class="page" id="visit"><button class="back" onclick="showHome()">← Quay lại trang chủ</button><div class="page-head"><div class="eyebrow">Danh mục 04</div><h2>Quy định thăm quân nhân</h2><p>Hướng dẫn thân nhân và khách đến thăm tại Nhà khách quân nhân.</p></div>
+<div class="panel"><p>Nhằm bảo đảm công tác quản lý quân nhân, duy trì nền nếp chính quy và bảo đảm an ninh, an toàn trong đơn vị, Nhà khách quân nhân đề nghị thân nhân và khách đến thăm nghiêm túc thực hiện các quy định sau:</p>
+<h3>1. Thời gian thăm quân nhân</h3><div class="facts"><div class="fact"><b>Thứ 7, Chủ nhật</b><span>Ngày thăm gặp theo quy định</span></div><div class="fact"><b>07:00 – 11:00</b><span>Buổi sáng</span></div><div class="fact"><b>13:30 – 15:00</b><span>Buổi chiều</span></div></div><ul><li>Thời gian tiếp đón theo lịch thăm gặp được đơn vị thông báo hoặc hướng dẫn tại Nhà khách quân nhân.</li><li>Thăm ngoài thời gian quy định phải được chỉ huy đơn vị có thẩm quyền đồng ý.</li><li>Khách chủ động sắp xếp thời gian, không tự ý vào đơn vị khi chưa được phép.</li></ul>
+<h3>2. Thủ tục đăng ký thăm gặp</h3><ol><li>Xuất trình Căn cước công dân khi đến thăm quân nhân.</li><li>Đăng ký tại bộ phận tiếp đón; cung cấp đầy đủ thông tin cá nhân, họ tên quân nhân được thăm, mối quan hệ và thông tin cần thiết.</li><li>Chấp hành việc kiểm tra, đối chiếu thông tin và hướng dẫn của cán bộ làm nhiệm vụ.</li><li>Chỉ vào khu vực thăm gặp khi đã hoàn thành thủ tục và được cán bộ có trách nhiệm cho phép.</li><li>Không tự ý đi lại, tham quan hoặc vào khu vực khác trong doanh trại khi chưa được phép.</li></ol>
+<h3>3. Quy định về trang phục</h3><div class="two-col"><div class="subcard"><h4>Nam giới</h4><ul><li>Mặc lịch sự, gọn gàng, sạch sẽ, phù hợp môi trường quân đội.</li><li>Khuyến khích mặc áo có cổ, quần dài.</li><li>Không mặc quần đùi, áo ba lỗ, áo sát nách, trang phục phản cảm hoặc có nội dung không phù hợp.</li></ul></div><div class="subcard"><h4>Nữ giới</h4><ul><li>Mặc kín đáo, lịch sự, gọn gàng.</li><li>Không mặc váy quá ngắn, quần quá ngắn, áo quá hở, trang phục xuyên thấu hoặc phản cảm.</li><li>Không sử dụng trang phục có hình ảnh, nội dung không phù hợp với thuần phong mỹ tục và môi trường quân đội.</li></ul></div></div>
+<div class="notice">Tất cả thân nhân đến thăm phải giữ gìn tác phong, lời nói và hành vi văn minh, lịch sự; không gây mất trật tự, ảnh hưởng đến hoạt động của đơn vị.</div>
+<h3>4. Quy định về mang hàng hóa, vật chất</h3><div class="two-col"><div class="subcard"><h4>✓ Vật dụng được phép mang vào</h4><ul><li>Quần áo, đồ dùng cá nhân và vật dụng sinh hoạt thông thường phù hợp quy định.</li><li>Thực phẩm, bánh kẹo, trái cây và hàng hóa thiết yếu bảo đảm vệ sinh an toàn thực phẩm, có nguồn gốc rõ ràng.</li><li>Vật dụng khác phục vụ sinh hoạt khi được đơn vị cho phép.</li></ul></div><div class="subcard"><h4>✕ Vật dụng không được phép mang vào</h4><ul><li>Vũ khí, công cụ hỗ trợ, vật liệu nổ, chất dễ cháy, chất độc hại.</li><li>Dao, kéo, lưỡi lam, vật sắc nhọn, dụng cụ đâm cắt.</li><li>Chất kích thích, ma túy, thuốc lá và sản phẩm bị cấm.</li><li>Rượu, bia và đồ uống có cồn.</li><li>Tài liệu, hình ảnh, ấn phẩm không phù hợp hoặc thuộc danh mục cấm.</li><li>Hàng hóa, vật dụng khác không được phép đưa vào doanh trại.</li></ul></div></div>
+<h4>Quy định khi mang hàng hóa, vật chất vào đơn vị</h4><ul><li>Chủ động thông báo, xuất trình hàng hóa, vật chất khi được yêu cầu để cán bộ có trách nhiệm kiểm tra.</li><li>Không tự ý đưa hàng hóa, vật chất cho quân nhân khi chưa được đơn vị đồng ý.</li><li>Với vật dụng không rõ nguồn gốc, không bảo đảm an toàn hoặc không phù hợp, khách chấp hành yêu cầu kiểm tra và xử lý.</li><li>Vật sắc nhọn, nguy hiểm hoặc thuộc danh mục cấm không được đưa vào đơn vị; việc bàn giao, tạm giữ, thu giữ hoặc xử lý thực hiện theo thẩm quyền và quy định hiện hành.</li></ul>
+<h3>5. Một số quy định khác</h3><ul><li>Chấp hành hướng dẫn, điều hành của cán bộ tiếp đón và quản lý khách.</li><li>Không tự ý chụp ảnh, quay phim, ghi âm tại khu vực thuộc phạm vi bảo vệ bí mật quân sự hoặc nơi không được phép.</li><li>Không đăng tải, chia sẻ lên mạng xã hội hình ảnh, thông tin liên quan đến đơn vị khi chưa được phép.</li><li>Giữ gìn vệ sinh chung, bảo vệ tài sản và cơ sở vật chất.</li><li>Không phát ngôn hoặc có hành vi thiếu chuẩn mực; không gây mất trật tự, ảnh hưởng nhiệm vụ của đơn vị.</li><li>Chấp hành quy định về an ninh, an toàn và phòng, chống cháy nổ.</li></ul>
+<h3>6. Lời nhắn gửi</h3><p>Nhà khách quân nhân trân trọng cảm ơn sự quan tâm, tình cảm và sự phối hợp của thân nhân, gia đình quân nhân đối với đơn vị. Việc chấp hành nghiêm các quy định khi đến thăm quân nhân góp phần bảo đảm an ninh, an toàn, duy trì nền nếp chính quy và thể hiện sự quan tâm, trách nhiệm, tình cảm của gia đình.</p><div class="quote">RẤT MONG QUÝ KHÁCH PHỐI HỢP THỰC HIỆN NGHIÊM TÚC!</div>
+</div></section>
+</main>
+<footer><b>NHÀ KHÁCH QUÂN NHÂN</b><small>Sáng kiến mã QR · Trung đoàn 3</small></footer>
+<script>
+const ids=['tradition','mail','citizen','visit'];
+function showPage(id){
+ document.querySelector('.home').style.display='none';
+ ids.forEach(x=>document.getElementById(x).classList.toggle('active',x===id));
+ document.getElementById('hero').style.display='none';
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function showHome(){
+ ids.forEach(x=>document.getElementById(x).classList.remove('active'));
+ document.querySelector('.home').style.display='block';
+ document.getElementById('hero').style.display='block';
+ window.scrollTo({top:0,behavior:'instant'});
+}
+</script>
+</body></html>
